@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Human Cost Ticker: U.S.-Involved Wars Since 2000</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #0a0a0a;
+      color: #ffffff;
+      text-align: center;
+      padding: 40px;
+      margin: 0;
+    }
+    h1 {
+      color: #ff4d4d;
+      margin-bottom: 20px;
+    }
+    #counter {
+      font-size: 80px;
+      font-weight: bold;
+      color: #ffdddd;
+      letter-spacing: 2px;
+      margin: 30px 0;
+      text-shadow: 0 0 10px rgba(255, 77, 77, 0.7);
+    }
+    #details {
+      max-width: 900px;
+      margin: 0 auto 40px;
+      font-size: 22px;
+      line-height: 1.5;
+    }
+    .note {
+      font-size: 18px;
+      color: #aaaaaa;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Estimated Human Cost of U.S.-Involved Wars (2000 Onward)</h1>
+  <div id="counter">Loading...</div>
+  <div id="details">
+    <p>Based on Costs of War Project (Brown University) estimates: ~940,000 direct deaths + 3.6–3.8 million indirect deaths from post-9/11 wars (Afghanistan, Iraq, Syria, Yemen, etc.), totaling at least 4.5–4.7 million and rising.</p>
+    <p>This ticker calculates deaths proportionally to elapsed time since Jan 1, 2001 (anchor point), using a conservative average rate of ~502 excess deaths per day (calibrated to reach ~4.6 million midpoint by early 2026). Everyone sees the same approximate number at the same moment.</p>
+  </div>
+  <div class="note">
+    These are scholarly estimates — actual toll likely higher due to underreporting and ongoing effects. War destroys lives long after combat ends. Source: costsofwar.org
+  </div>
+
+  <script>
+    // Anchor date: January 1, 2001 (start of major post-9/11 involvement)
+    const anchorDate = new Date('2001-01-01T00:00:00Z').getTime();
+
+    // Calibrated daily rate to hit ~4.6M by early 2026 (~9,159 elapsed days)
+    const dailyRate = 502; // Adjust to 505 if you want a slightly higher projection
+
+    // Milliseconds in a day
+    const msPerDay = 86400000;
+
+    // Rate per millisecond
+    const ratePerMs = dailyRate / msPerDay;
+
+    // Base deaths: Start from 0 at anchor
+    const baseDeaths = 0;
+
+    function updateCounter() {
+      const now = Date.now();
+      const elapsedMs = now - anchorDate;
+      const elapsedDeaths = elapsedMs * ratePerMs;
+      const displayTotal = Math.floor(baseDeaths + elapsedDeaths);
+      document.getElementById('counter').innerText = displayTotal.toLocaleString();
+    }
+
+    // Update every second
+    setInterval(updateCounter, 1000);
+
+    // Initial call
+    updateCounter();
+  </script>
+</body>
+</html>
